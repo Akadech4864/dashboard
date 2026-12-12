@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta name="site-ver" content="3d9eecd78db9">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>CIB Case Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=33">
+<link rel="stylesheet" href="shell.css?v=184">
+</head>
+<body>
+<!-- หน้าล็อกอิน -->
+<section id="login">
+  <div class="login-card">
+    <img src="logo.jpg" alt="CIB" class="login-logo">
+    <p id="loginSub" class="login-sub" hidden>ระบบข้อมูลคดี</p>
+    <h1 id="loginTitle">ระบบข้อมูลคดี</h1>
+    <p class="muted">เอกสารลับ — เฉพาะผู้ได้รับอนุญาต · ใช้ในการสอบสวนเท่านั้น<br><small>ตัวเลขจาก statement ต้องตรวจทานก่อนอ้างอิง</small></p>
+    <form id="loginForm" autocomplete="on">
+      <input class="login-user" type="text" name="username" autocomplete="username" value="CIB" tabindex="-1" aria-hidden="true">
+      <div class="pwrow">
+        <div class="pwbox">
+          <input id="pw" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="รหัสผ่าน" aria-label="รหัสผ่าน" autofocus>
+          <button type="button" id="pwEye" class="pweye" aria-label="แสดงรหัสผ่าน" aria-pressed="false" title="แสดงรหัสผ่าน"><svg class="eo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ec" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.1 3.9M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
+        </div>
+        <button type="submit" id="loginBtn">เข้าสู่ระบบ</button>
+      </div>
+      <div class="login-opt">
+        <label class="login-rem"><input type="checkbox" id="pwRem"> จดจำรหัสผ่านในเครื่องนี้</label>
+        <button type="button" id="forgotBtn" class="login-link">ลืมรหัสผ่าน?</button>
+      </div>
+    </form>
+    <p id="loginMsg" class="err"></p>
+    <form id="forgotForm" class="forgot" hidden>
+      <b>ลืมรหัสผ่าน</b>
+      <p class="forgot-note">ระบบจะส่งคำขอทางอีเมลถึงผู้ดูแลระบบ ผู้ดูแลจะยืนยันตัวตนแล้วติดต่อกลับตามช่องทางที่แจ้ง (ระบบไม่ส่งรหัสผ่านทางอีเมล)</p>
+      <input id="fgName" maxlength="80" placeholder="ชื่อ-สกุล / ตำแหน่ง / หน่วย" aria-label="ชื่อ-สกุล / ตำแหน่ง / หน่วย" autocomplete="name">
+      <input id="fgContact" maxlength="80" placeholder="ช่องทางติดต่อกลับ (เบอร์โทร / LINE / อีเมล)" aria-label="ช่องทางติดต่อกลับ" autocomplete="off">
+      <textarea id="fgNote" maxlength="300" rows="2" placeholder="ข้อความเพิ่มเติม (ถ้ามี)" aria-label="ข้อความเพิ่มเติม"></textarea>
+      <div class="forgot-act"><button type="button" id="fgCancel" class="login-link">ยกเลิก</button><button type="submit" id="fgSend">ส่งคำขอ</button></div>
+      <p id="fgMsg" class="forgot-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- แอป (โครงใหม่ 19 พ.ย. 69: คอม = เมนูข้าง + แถบย่อย ; มือถือ = แถบล่าง 5 ไอคอน + เมนู 3 ขีด) -->
+<div id="app" hidden>
+  <header class="top">
+    <button id="menuBtn" class="ib only-m" aria-label="เมนู"></button>
+    <button id="backBtn" class="ib" aria-label="ย้อนกลับ" hidden></button>
+    <img src="logo.jpg" alt="CIB" class="top-logo only-d">
+    <div class="top-title"><b id="pageTitle"></b><span class="only-d"><span id="caseTitle"></span> · <span id="madeAt"></span></span></div>
+    <button id="srchBtn" class="sbar" aria-label="ค้นหา"></button>
+    <button id="prefBtn" class="ib" aria-label="ตั้งค่า"></button>
+  </header>
+  <nav id="tabs" class="side" aria-label="เมนู"></nav>
+  <div id="drawerMask" class="mask" hidden></div>
+  <aside id="sub" class="subpanel" hidden></aside>
+  <main id="main"></main>
+  <nav id="bnav" class="bnav" aria-label="เมนูหลัก"></nav>
+  <footer class="foot">เอกสารลับ — ใช้ในการสอบสวนเท่านั้น · ตัวเลขจาก statement ต้องตรวจทานก่อนอ้างอิง</footer>
+</div>
+<div id="prefs" class="sheet" hidden><div class="sheet-box"><div class="sheet-hd"><b>ตั้งค่าการแสดงผล</b><button class="ib" data-close="1" aria-label="ปิด">✕</button></div><div class="sheet-body"></div></div></div>
+<div id="search" class="search" hidden><div class="search-box"><div class="search-in"><input id="sq" type="search" placeholder="ค้นหา ชื่อ · เลขบัญชี · ยอดเงิน · หน้า" autocomplete="off"><button class="ib" data-close="1" aria-label="ปิด">✕</button></div><div id="sres"></div></div></div>
+
+<div id="modal" class="modal" hidden><div class="modal-box" id="modalBox"></div></div>
+<div id="viewer" class="viewer" hidden><div class="viewer-bar"><span id="viewerCap"></span><button data-z="-1" title="ย่อ">−</button><button data-z="1" title="ขยาย">+</button><button data-z="0">พอดีจอ</button><button data-z="9">100%</button><button id="viewerClose">ปิด ✕</button></div><div class="viewer-scroll"><div id="viewerBox"></div></div></div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="guard.js?v=3"></script>
+<script src="app.js?v=226"></script>
+<script src="shell.js?v=88"></script>
+<script src="notify.js?v=14"></script>
+<script src="stmup.js?v=6"></script>
+<script src="meet.js?v=8"></script>
+<script src="intake.js?v=6"></script>
+<script src="sources.js?v=8"></script>
+<script src="docread.js?v=3"></script>
+<script src="yrpres.js?v=4"></script>
+<script src="slides.js?v=1"></script>
+<script src="devgeo.js?v=8"></script>
+<script src="wpack.js?v=22"></script>
+<script src="seqview.js?v=4"></script>
+<script src="stview.js?v=9"></script>
+<script src="banklogo.js?v=3"></script><script src="susmark.js?v=5"></script><script src="stmreq.js?v=5"></script><script src="acchub.js?v=6"></script>
+<script src="tlgraph.js?v=11"></script>
+<script src="camp.js?v=4"></script>
+<script src="netview.js?v=7"></script>
+<script src="actview.js?v=27"></script>
+<script src="chartprint.js?v=2"></script>
+<script src="bucket.js?v=27"></script>
+<script src="actlane.js?v=2"></script>
+<script src="linkan.js?v=20"></script>
+<script src="lachart.js?v=4"></script>
+<script src="abfind.js?v=2"></script>
+<script src="lahelp.js?v=9"></script>
+<script src="issues.js?v=14"></script>
+<script src="tdoc.js?v=12"></script>
+<script src="witness.js?v=11"></script>
+<script src="invsum.js?v=1"></script>
+<script src="lacts.js?v=1"></script>
+<script src="plan.js?v=7"></script>
+<script src="plansheet.js?v=4"></script>
+<script src="planx.js?v=12"></script>
+<script src="srcshare.js?v=1"></script><script src="famchart.js?v=2"></script><script src="pphub.js?v=2"></script><script src="ppone.js?v=3"></script>
+<script src="estate3d.js?v=5"></script>
+<script src="aiedit.js?v=2"></script><script src="ai.js?v=31"></script>
+<script src="smartsearch.js?v=6"></script><script src="dataupd.js?v=3"></script>
+<script src="meetx.js?v=3"></script>
+<script src="meetp.js?v=2"></script>
+</body>
+</html>
